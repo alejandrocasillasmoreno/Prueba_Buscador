@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="Descripcion" content="Cinepuma: Estrenos y películas populares.">
+    <title>CinePuma - Tu Buscador de Películas</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/index.css"> 
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="../img/Logo_Cinepuma.png" alt="CinePuma" onerror="this.style.display='none'">
+            <h1><a href="index.html">CinePuma</a></h1>
+        </div>
+
+        <form id="form" class="search-form d-flex">
+            <input type="text" id="search" class="search-input form-control me-2" placeholder="Buscar película (ej. Matrix)...">
+            <button class="btn btn-outline-light" type="submit">Buscar</button>
+        </form>
+ 
+        <nav>
+            <a href="#">Géneros</a>
+            <a href="#">Más Votadas</a>
+            <a href="#">Ayuda</a>
+        </nav>
+    </header>
+
+    <main class="container-fluid mt-4">
+        
+        <h2 class="text-center mb-4 main-title">Estrenos Destacados</h2>
+
+        <div id="carruselCinepuma" class="carousel slide mb-5" data-bs-ride="carousel">
+            
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carruselCinepuma" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#carruselCinepuma" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#carruselCinepuma" data-bs-slide-to="2"></button>
+            </div>
+
+            <div class="carousel-inner rounded-4 shadow-lg">
+                <div class="carousel-item active" data-bs-interval="4000">
+                    <img src="https://image.tmdb.org/t/p/original/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg" 
+                         class="d-block w-100 imagen-carrusel" 
+                         style="height: 500px; object-fit: cover; object-position: top 20%;" 
+                         alt="Avatar: The Way of Water">
+                    <div class="carousel-caption d-none d-md-block" style="background: rgba(0,0,0,0.5); border-radius: 10px;">
+                        <h5>Avatar: The Way of Water</h5>
+                        <p>El regreso a Pandora.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item" data-bs-interval="4000">
+                    <img src="https://image.tmdb.org/t/p/original/9n2tJBplPbgR2ca05hS5CKXwP2c.jpg" 
+                         class="d-block w-100 imagen-carrusel" 
+                         style="height: 500px; object-fit: cover; object-position: top;" 
+                         alt="Super Mario Bros">
+                    <div class="carousel-caption d-none d-md-block" style="background: rgba(0,0,0,0.5); border-radius: 10px;">
+                        <h5>Super Mario Bros: La Película</h5>
+                        <p>Únete a Mario en su gran aventura.</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item" data-bs-interval="4000">
+                    <img src="https://image.tmdb.org/t/p/original/4HodYYKEIsGOdinkGi2Ucz6X9i0.jpg" 
+                         class="d-block w-100 imagen-carrusel" 
+                         style="height: 500px; object-fit: cover; object-position: top;" 
+                         alt="Spider-Man Across the Spider-Verse">
+                    <div class="carousel-caption d-none d-md-block" style="background: rgba(0,0,0,0.5); border-radius: 10px;">
+                        <h5>Spider-Man: Across the Spider-Verse</h5>
+                        <p>Miles Morales viaja a través del multiverso.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#carruselCinepuma" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carruselCinepuma" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Siguiente</span>
+            </button>
+        </div>
+
+        <section class="movie-section">
+            <h2 id="movieSectionTitle" class="text-center mb-4">Películas Populares</h2>
+            
+            <div class="movie-row-container" id="movieRowContainer"></div>
+
+            <div class="text-center mt-5 mb-5">
+                <button id="btn-cargar-mas" class="btn btn-warning btn-lg fw-bold rounded-pill px-5" style="display: none;">
+                    ⬇ Cargar más películas
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>CinePuma © 2025 - Desarrollado con TheMovieDB API</p>
+        <p style="font-size: 0.8rem; color: #aaa;">Las imágenes son propiedad de sus respectivos autores.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="../js/index.js"></script> 
+
+</body>
+</html>

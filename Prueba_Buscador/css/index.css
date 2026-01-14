@@ -1,0 +1,142 @@
+/* 1. CONFIGURACIÓN BASE */
+body {
+    background-color: #1E3C72; 
+    font-family: Arial, sans-serif; 
+    margin: 0;
+    min-height: 100vh; 
+    display: flex; 
+    flex-direction: column;
+    color: white;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* 2. HEADER */
+header {
+    background-color: #0d274c; 
+    padding: 15px 5%;
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    border-bottom: 3px solid #000;
+    flex-wrap: wrap; /* Para móviles */
+    gap: 15px;
+}
+
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo h1 { margin: 0; font-size: 24px; color: #ff6b35; }
+.logo img { height: 40px; }
+
+nav { display: flex; gap: 20px; }
+nav a { color: #ccc; font-weight: 500; }
+nav a:hover { color: white; }
+
+/* 3. BUSCADOR (Nuevo estilo) */
+.search-form {
+    flex-grow: 1;
+    max-width: 400px;
+    margin: 0 20px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px 15px;
+    border-radius: 50px;
+    border: 2px solid #222;
+    background-color: rgba(255,255,255,0.1);
+    color: white;
+    font-size: 1rem;
+    outline: none;
+}
+.search-input:focus { background-color: rgba(255,255,255,0.2); }
+
+/* 4. CONTENEDOR DE PELÍCULAS (REJILLA) */
+/* Importante: flex-wrap: wrap hace que bajen de línea */
+.movie-row-container {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* 5. TARJETAS DE PELÍCULAS */
+.movie-card {
+    width: 200px;
+    background-color: #0d274c;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.movie-card:hover { transform: scale(1.05); z-index: 10; }
+
+.movie-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+/* Info debajo de la imagen */
+.movie-info {
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.movie-info h3 {
+    margin: 0;
+    font-size: 0.9rem;
+    width: 75%;
+}
+
+.movie-info span {
+    background-color: #1E3C72;
+    padding: 3px 6px;
+    border-radius: 3px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* Colores de nota */
+.green { color: lightgreen; }
+.orange { color: orange; }
+.red { color: red; }
+
+/* Sinopsis flotante (Hover effect) */
+.overview {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    background-color: rgba(255,255,255,0.95);
+    color: #000;
+    padding: 20px;
+    max-height: 100%;
+    transform: translateY(101%);
+    transition: transform 0.3s ease-in;
+    overflow-y: auto;
+}
+.movie-card:hover .overview { transform: translateY(0); }
+
+/* 6. BOTÓN CARGAR MÁS */
+#btn-cargar-mas {
+    background-color: #ff6b35;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    display: none; /* Se oculta hasta que JS lo active */
+    transition: background 0.3s;
+}
+#btn-cargar-mas:hover { background-color: #e55a2b; }
+
+footer { padding: 20px; text-align: center; background-color: #0d274c; margin-top: auto;}

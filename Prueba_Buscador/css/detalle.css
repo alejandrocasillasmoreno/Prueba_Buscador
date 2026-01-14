@@ -1,0 +1,141 @@
+/* css/detalle.css */
+
+/* Fondo general */
+body {
+    background-color: #1E3C72;
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    color: white;
+    overflow-x: hidden; /* Evita scroll lateral */
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* HEADER (Igual que en index) */
+header {
+    background-color: rgba(13, 39, 76, 0.9); /* Un poco transparente */
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed; /* Fijo arriba */
+    width: 100%;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.logo h1 { margin: 0; font-size: 24px; color: #ff6b35; }
+
+/* SECCIÓN HERO (La imagen gigante de fondo) */
+.hero-banner {
+    position: relative;
+    width: 100%;
+    height: 70vh; /* Ocupa el 70% de la altura de la pantalla */
+    background-size: cover;
+    background-position: center top;
+    /* Truco PRO: Degradado para que la imagen se funda con el azul del fondo */
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%);
+}
+
+/* Sombra oscura sobre la imagen para que se lea el texto */
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to right, rgba(13, 39, 76, 0.9) 20%, rgba(13, 39, 76, 0.4) 100%);
+}
+
+/* CONTENEDOR PRINCIPAL (Donde va la info) */
+.content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    top: -300px; /* Hacemos que suba para pisar la imagen de fondo */
+    display: flex;
+    gap: 40px;
+    align-items: flex-end; /* Alineado abajo */
+    flex-wrap: wrap; /* Para móviles */
+}
+
+/* PÓSTER */
+.poster-container img {
+    width: 300px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 4px solid rgba(255,255,255,0.1);
+}
+
+/* INFO TEXTO */
+.info-container {
+    flex: 1;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    padding-bottom: 20px;
+}
+
+.movie-title { font-size: 3.5rem; font-weight: 800; margin-bottom: 10px; line-height: 1.1; }
+.movie-tagline { font-style: italic; color: #ff6b35; font-size: 1.2rem; margin-bottom: 20px; }
+
+.meta-data { display: flex; gap: 15px; align-items: center; margin-bottom: 20px; font-size: 1.1rem;}
+.badge-custom { background: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 5px; font-size: 0.9rem; }
+.rating { color: #ffd700; font-weight: bold; font-size: 1.3rem; }
+
+.synopsis { font-size: 1.1rem; line-height: 1.6; max-width: 800px; color: #ddd; margin-bottom: 30px; }
+
+/* BOTONES */
+.btn-trailer {
+    background-color: #ff6b35;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s;
+}
+.btn-trailer:hover { transform: scale(1.05); background-color: #e55a2b; color: white;}
+
+/* SECCIÓN ACTORES (CAST) */
+.cast-section {
+    max-width: 1200px;
+    margin: -250px auto 50px auto; /* Ajuste para subirlo */
+    padding: 20px;
+}
+.cast-title { font-size: 1.5rem; border-left: 5px solid #ff6b35; padding-left: 15px; margin-bottom: 20px; }
+
+.cast-scroller {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    padding-bottom: 20px;
+}
+/* Barra scroll personalizada */
+.cast-scroller::-webkit-scrollbar { height: 8px; }
+.cast-scroller::-webkit-scrollbar-thumb { background: #ff6b35; border-radius: 4px; }
+.cast-scroller::-webkit-scrollbar-track { background: rgba(255,255,255,0.1); }
+
+.actor-card {
+    min-width: 120px;
+    text-align: center;
+}
+.actor-img {
+    width: 100px; height: 100px;
+    border-radius: 50%; /* Redondo */
+    object-fit: cover;
+    margin-bottom: 10px;
+    border: 2px solid #ff6b35;
+}
+.actor-name { font-size: 0.9rem; font-weight: bold; }
+.character-name { font-size: 0.8rem; color: #ccc; }
+
+/* RESPONSIVE (MÓVIL) */
+@media (max-width: 768px) {
+    .content-wrapper { flex-direction: column; align-items: center; text-align: center; top: -150px; }
+    .hero-banner { height: 50vh; }
+    .hero-overlay { background: linear-gradient(to bottom, rgba(13,39,76,0.3), #1E3C72); }
+    .movie-title { font-size: 2rem; }
+    .poster-container img { width: 200px; }
+    .meta-data { justify-content: center; flex-wrap: wrap;}
+    .cast-section { margin-top: -100px; }
+}
